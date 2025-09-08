@@ -1,0 +1,36 @@
+<div>
+  <h2>{{ 'TITLE' | translate }}</h2>
+
+
+
+  <form (ngSubmit)="onSubmit()" #form="ngForm" novalidate>
+    <div>
+      <label>
+        {{ 'NAME' | translate }}:
+        <input type="text" name="name" [(ngModel)]="name" required />
+      </label>
+    </div>
+
+    <div>
+      <label>
+        {{ 'EMAIL' | translate }}:
+        <input type="email" name="email" [(ngModel)]="email" required />
+      </label>
+    </div>
+
+    <button type="submit" [disabled]="form.invalid">{{ 'SUBMIT' | translate }}</button>
+  </form>
+</div>
+
+<div>
+  <label for="lang">{{ 'LANGUAGE' | translate }}:</label>
+  <select
+    id="lang"
+    name="lang"
+    [(ngModel)]="selectedLang"
+    (ngModelChange)="switchLanguage($event)">
+    <option *ngFor="let l of languages" [value]="l">
+      {{ l === 'en' ? 'English' : 'Français' }}
+    </option>
+  </select>
+</div>

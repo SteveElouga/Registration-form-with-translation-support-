@@ -1,9 +1,9 @@
-import { Component, signal } from '@angular/core';
-import { RouterOutlet } from '@angular/router';
+import {Component, signal} from '@angular/core';
+import {RegistrationFormComponent} from './modules/registration/components/registration-form/registration-form';
 
 @Component({
   selector: 'app-root',
-  imports: [RouterOutlet],
+  imports: [RegistrationFormComponent],
   templateUrl: './app.html',
   styleUrl: './app.scss'
 })
